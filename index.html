@@ -413,9 +413,14 @@
           </div>
         </div>
 
+        <div class="form-group">
+          <label class="q-label" for="adresse">4. Adresse postale (pour vous envoyer un vrai <em>Save the Date</em> en souvenir !)</label>
+          <textarea id="adresse" name="adresse" rows="2" placeholder="Numéro, rue, appartement, ville, code postal"></textarea>
+        </div>
+
         <div id="detailsPresence">
           <div class="form-group">
-            <label class="q-label">4. Choix du forfait *</label>
+            <label class="q-label">5. Choix du forfait *</label>
             <div class="radio-stack">
               <label class="radio-card">
                 <input type="radio" name="forfait" value="Journée seulement (0 nuit) — 70,00 $ (prix suggéré)" />
@@ -455,17 +460,17 @@
           </div>
 
           <div class="form-group">
-            <label class="q-label" for="nbPersonnes">5. Nombre de personnes couvertes par cette réponse *</label>
+            <label class="q-label" for="nbPersonnes">6. Nombre de personnes couvertes par cette réponse *</label>
             <input type="number" id="nbPersonnes" name="nbPersonnes" min="1" max="10" value="1" />
           </div>
 
           <div class="form-group">
-            <label class="q-label" for="allergies">6. Allergies alimentaires ou restrictions (note : arachides interdites sur le site)</label>
+            <label class="q-label" for="allergies">7. Allergies alimentaires ou restrictions (note : arachides interdites sur le site)</label>
             <textarea id="allergies" name="allergies" rows="2" placeholder="Ex. Sans gluten, végétarien, aucune..."></textarea>
           </div>
 
           <div class="form-group">
-            <label class="q-label" for="message">7. Un mot, une préférence de chalet ou une chanson pour la piste de danse</label>
+            <label class="q-label" for="message">8. Un mot, une préférence de chalet ou une chanson pour la piste de danse</label>
             <textarea id="message" name="message" rows="2" placeholder="Écrivez-nous ici..."></textarea>
           </div>
         </div>
@@ -538,7 +543,8 @@
         nuit,
         nbPersonnes: presence === 'Oui' ? data.get('nbPersonnes') : '0',
         allergies: data.get('allergies') || '',
-        message: data.get('message') || ''
+        message: data.get('message') || '',
+        adresse: data.get('adresse') || ''
       };
 
       const list = getResponses();
@@ -569,8 +575,8 @@
     document.getElementById('exportCsv').addEventListener('click', () => {
       const list = getResponses();
       if (!list.length) return alert('Aucune réponse enregistrée pour le moment.');
-      const headers = ['Date', 'Nom', 'Courriel', 'Présence', 'Forfait', 'Nuit choisie', 'Nb personnes', 'Allergies', 'Message'];
-      const rows = list.map(r => [r.date, r.nom, r.email, r.presence, r.forfait, r.nuit, r.nbPersonnes, r.allergies, r.message]
+      const headers = ['Date', 'Nom', 'Courriel', 'Présence', 'Forfait', 'Nuit choisie', 'Nb personnes', 'Allergies', 'Message', 'Adresse'];
+      const rows = list.map(r => [r.date, r.nom, r.email, r.presence, r.forfait, r.nuit, r.nbPersonnes, r.allergies, r.message, r.adresse]
         .map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
       const csv = [headers.join(','), ...rows].join('\n');
       const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
