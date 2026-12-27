@@ -69,8 +69,6 @@
       min-height: 360px;
       margin: 1.5rem auto 2.5rem;
       max-width: 500px;
-      --badge-offset: 0px;
-      --envelope-offset: 0px;
     }
     .plate-bg {
       position: absolute;
@@ -98,7 +96,7 @@
       border-radius: 80px 80px 12px 12px;
       border: 1.5px solid rgba(255,255,255,0.45);
       box-shadow: 0 10px 24px rgba(94,18,36,0.28);
-      transform: rotate(-4deg) translateY(var(--badge-offset));
+      transform: rotate(-4deg);
     }
     .save-badge span {
       display: block;
@@ -162,7 +160,6 @@
       justify-content: center;
       clip-path: polygon(0 0, 50% 34%, 100% 0, 100% 100%, 0 100%);
       padding-top: 38px;
-      transform: translateY(var(--envelope-offset));
     }
     .monogram {
       width: 68px;
@@ -330,23 +327,6 @@
     }
     .confirmation.active { display: block; }
 
-    .host-panel {
-      margin-top: 2.2rem;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .btn-export {
-      margin-top: 0.5rem;
-      padding: 0.45rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: #fff;
-      color: var(--text);
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
     @media (max-width: 680px) {
       .hero-card { min-height: 310px; }
       .plate-bg { width: 290px; height: 290px; }
@@ -362,8 +342,6 @@
       .p2 { width: 145px; height: 120px; right: 2px; top: 112px; }
       .photo-banner img { height: 220px; }
       .card { padding: 1.6rem 1.2rem; }
-    }
-}
     }
   </style>
 </head>
@@ -493,11 +471,6 @@
 
       <div id="confirmationMsg" class="confirmation"></div>
     </section>
-
-    <div class="host-panel">
-      <p>Espace hôtes (sauvegarde locale dans ce navigateur) : <strong id="countResp">0</strong> réponse(s)</p>
-      <button type="button" class="btn-export" id="exportCsv">Exporter les réponses en CSV</button>
-    </div>
   </div>
 
   <script>
@@ -508,15 +481,6 @@
     const detailsPresence = document.getElementById('detailsPresence');
     const choixNuitBox = document.getElementById('choixNuitBox');
     const confirmationMsg = document.getElementById('confirmationMsg');
-    const countResp = document.getElementById('countResp');
-
-    function getResponses() {
-      return JSON.parse(localStorage.getItem('rsvp_jj_2027') || '[]');
-    }
-
-    function updateCount() {
-      countResp.textContent = getResponses().length;
-    }
 
     document.querySelectorAll('input[name="presence"]').forEach(radio => {
       radio.addEventListener('change', () => {
@@ -560,11 +524,6 @@
         adresse: data.get('adresse') || ''
       };
 
-      const list = getResponses();
-      list.push(entry);
-      localStorage.setItem('rsvp_jj_2027', JSON.stringify(list));
-      updateCount();
-
       try {
         await fetch(SCRIPT_URL, {
           method: 'POST',
@@ -584,23 +543,6 @@
       submitBtn.disabled = false;
       submitBtn.textContent = 'Envoyer ma réponse';
     });
-
-    document.getElementById('exportCsv').addEventListener('click', () => {
-      const list = getResponses();
-      if (!list.length) return alert('Aucune réponse enregistrée pour le moment.');
-      const headers = ['Date', 'Nom', 'Courriel', 'Présence', 'Forfait', 'Nuit choisie', 'Nb personnes', 'Allergies', 'Message', 'Adresse'];
-      const rows = list.map(r => [r.date, r.nom, r.email, r.presence, r.forfait, r.nuit, r.nbPersonnes, r.allergies, r.message, r.adresse || '']
-        .map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
-      const csv = [headers.join(','), ...rows].join('\n');
-      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'rsvp-justine-julien-2027.csv';
-      a.click();
-    });
-
-    updateCount();
   </script>
 </body>
 </html>
