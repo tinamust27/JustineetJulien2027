@@ -76,7 +76,7 @@
       position: relative;
       max-width: 720px;
       height: 520px;
-      margin: 0 auto 64px;
+      margin: 0 auto 44px;
       --badge-offset: 0px;
       --envelope-offset: 0px;
     }
@@ -191,6 +191,24 @@
       font-style: italic;
       font-size: 1.65rem;
       color: var(--pampa);
+    }
+
+    /* 3e photo sous l'enveloppe */
+    .photo-strip {
+      max-width: 680px;
+      margin: 0 auto 44px;
+      background: #fff;
+      padding: 12px 12px 26px;
+      border-radius: 4px;
+      box-shadow: 0 14px 30px rgba(44, 36, 32, 0.14);
+    }
+
+    .photo-strip img {
+      display: block;
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 2px;
     }
 
     /* Formulaire RSVP */
@@ -308,81 +326,89 @@
       min-height: 22px;
     }
 
-    /* Correctif mobile : garde 02.10.2027 et Week-end 1-3 oct. visibles */
-   @media (max-width: 680px) {
-  .wrap {
-    padding: 32px 16px 72px;
-  }
+    /* Correctif mobile : garde 02.10.2027 visible et bien inséré dans l'enveloppe */
+    @media (max-width: 680px) {
+      .wrap {
+        padding: 32px 16px 72px;
+      }
 
-  .hero-card {
-    height: 410px;
-    margin-bottom: 36px;
-    --badge-offset: -48px;
-    --envelope-offset: 0px;
-  }
+      .hero-card {
+        height: 410px;
+        margin-bottom: 32px;
+        --badge-offset: -48px;
+        --envelope-offset: 0px;
+      }
 
-  .plate-bg {
-    width: 280px;
-    height: 280px;
-  }
+      .plate-bg {
+        width: 280px;
+        height: 280px;
+      }
 
-  .save-badge {
-    left: 2%;
-    top: 36px;
-    width: 185px;
-    height: 245px;
-    padding: 16px 14px 92px;
-    border-radius: 96px 96px 14px 14px;
-    transform: rotate(-3deg) translateY(var(--badge-offset));
-  }
+      .save-badge {
+        left: 2%;
+        top: 36px;
+        width: 185px;
+        height: 245px;
+        padding: 16px 14px 92px;
+        border-radius: 96px 96px 14px 14px;
+        transform: rotate(-3deg) translateY(var(--badge-offset));
+      }
 
-  .save-badge span {
-    font-size: 1.85rem;
-  }
+      .save-badge span {
+        font-size: 1.85rem;
+      }
 
-  .save-badge small {
-    margin-top: 8px;
-    font-size: 0.7rem;
-    line-height: 1.2;
-  }
+      .save-badge small {
+        margin-top: 8px;
+        font-size: 0.7rem;
+        line-height: 1.2;
+      }
 
-  .polaroid.p1 {
-    width: 158px;
-    height: 126px;
-    right: 2%;
-    top: 18px;
-  }
+      .polaroid.p1 {
+        width: 158px;
+        height: 126px;
+        right: 2%;
+        top: 18px;
+      }
 
-  .polaroid.p2 {
-    width: 152px;
-    height: 122px;
-    right: 1%;
-    top: 152px;
-  }
+      .polaroid.p2 {
+        width: 152px;
+        height: 122px;
+        right: 1%;
+        top: 152px;
+      }
 
-  .envelope-front {
-    width: 100%;
-    max-width: 360px;
-    height: 150px;
-    bottom: 8px;
-    transform: translateX(-50%) translateY(var(--envelope-offset));
-  }
+      .envelope-front {
+        width: 100%;
+        max-width: 360px;
+        height: 150px;
+        bottom: 8px;
+        transform: translateX(-50%) translateY(var(--envelope-offset));
+      }
 
-  .monogram {
-    margin-top: 32px;
-    width: 68px;
-    height: 68px;
-    font-size: 1.35rem;
-  }
+      .monogram {
+        margin-top: 32px;
+        width: 68px;
+        height: 68px;
+        font-size: 1.35rem;
+      }
 
-  .grid {
-    grid-template-columns: 1fr;
-  }
+      .photo-strip {
+        margin-bottom: 28px;
+        padding: 10px 10px 20px;
+      }
 
-  section.rsvp-section {
-    padding: 26px 20px;
-  }
-}
+      .photo-strip img {
+        height: 240px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      section.rsvp-section {
+        padding: 26px 20px;
+      }
     }
   </style>
 </head>
@@ -411,6 +437,10 @@
         <div class="monogram">J &amp; J</div>
       </div>
     </div>
+
+    <figure class="photo-strip">
+      <img src="photo3.jpg" alt="Justine et Julien en montagne" />
+    </figure>
 
     <section class="rsvp-section" id="rsvp">
       <h2>Confirmer votre présence</h2>
