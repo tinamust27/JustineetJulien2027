@@ -160,4 +160,414 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      clip-path: polygon(0 0, 50% 34%, 100% 0, 100% 100%, 0
+      clip-path: polygon(0 0, 50% 34%, 100% 0, 100% 100%, 0 100%);
+      padding-top: 38px;
+    }
+    .monogram {
+      width: 68px;
+      height: 82px;
+      border: 1.5px solid rgba(255,255,255,0.75);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: #fff;
+      letter-spacing: 0.05em;
+    }
+
+    /* Troisième photo bandeau */
+    .photo-banner {
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+      background: #fff;
+      padding: 10px 10px 18px;
+      border-radius: 4px;
+      box-shadow: 0 6px 20px rgba(44,36,32,0.08);
+      text-align: center;
+    }
+    .photo-banner img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      object-position: center 40%;
+      border-radius: 2px;
+      display: block;
+    }
+    .photo-banner p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-top: 0.6rem;
+    }
+
+    /* Formulaire RSVP */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.2rem 1.8rem;
+      box-shadow: 0 10px 30px rgba(44,36,32,0.05);
+    }
+    .card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--bordeaux);
+      text-align: center;
+      margin-bottom: 0.3rem;
+    }
+    .card .subtitle {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.35rem;
+    }
+    label.q-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--bordeaux);
+      margin-bottom: 0.45rem;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      background: var(--pampa);
+      color: var(--text);
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--sauge);
+      background: #fff;
+    }
+
+    .radio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .radio-card {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: var(--pampa);
+    }
+    .radio-card:hover { border-color: var(--pervenche); }
+    .radio-card input[type="radio"] { accent-color: var(--bordeaux); }
+    .radio-card .info { flex: 1; font-size: 0.9rem; }
+    .radio-card .price {
+      font-weight: 600;
+      color: var(--bordeaux);
+      white-space: nowrap;
+      font-size: 0.92rem;
+    }
+    .radio-card .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--sauge);
+      background: #EAF0EB;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      margin-left: 0.4rem;
+    }
+
+    .conditional-box {
+      display: none;
+      margin-top: 0.8rem;
+      padding: 0.9rem 1rem;
+      border-left: 3px solid var(--terracotta);
+      background: #FDF4F1;
+      border-radius: 0 8px 8px 0;
+    }
+    .conditional-box.active { display: block; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.95rem;
+      border: none;
+      border-radius: 999px;
+      background: var(--bordeaux);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      margin-top: 0.6rem;
+    }
+    .btn-submit:hover { background: var(--bordeaux-dark); }
+
+    .confirmation {
+      display: none;
+      margin-top: 1.4rem;
+      padding: 1.2rem;
+      background: #EEF4EF;
+      border: 1px solid var(--sauge);
+      border-radius: 10px;
+      text-align: center;
+      color: var(--sauge);
+      font-size: 0.92rem;
+    }
+    .confirmation.active { display: block; }
+
+    .host-panel {
+      margin-top: 2.2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .btn-export {
+      margin-top: 0.5rem;
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 520px) {
+      .hero-card { min-height: 310px; }
+      .plate-bg { width: 290px; height: 290px; }
+      .save-badge { width: 165px; left: 4px; top: 18px; }
+      .p1 { width: 135px; height: 135px; right: 8px; }
+      .p2 { width: 145px; height: 120px; right: 2px; top: 112px; }
+      .photo-banner img { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <p class="eyebrow">Nous nous marions</p>
+      <h1>Justine &amp; Julien</h1>
+      <p class="meta"><strong>Mariage le samedi 2 octobre 2027</strong> &bull; Week-end du 1er au 3 octobre<br>Domaine Pourki, 1631 rang Bord de l’Eau, Sabrevois</p>
+    </header>
+
+    <div class="hero-card" aria-label="Faire-part Justine et Julien">
+      <div class="plate-bg"></div>
+      <div class="save-badge">
+        <span>Save<br>Our<br>Date</span>
+        <small>02.10.2027<br><span style="font-size:0.65rem;opacity:0.85;">Week-end 1–3 oct.</span></small>
+      </div>
+      <div class="polaroid p1">
+        <img src="photo1.jpg" alt="Justine et Julien devant une cascade" />
+      </div>
+      <div class="polaroid p2">
+        <img src="photo2.jpg" alt="Justine et Julien devant un volcan" />
+      </div>
+      <div class="envelope-front">
+        <div class="monogram">J &amp; J</div>
+      </div>
+    </div>
+
+    <div class="photo-banner">
+      <img src="photo3.jpg" alt="Justine et Julien au-dessus des nuages" />
+      <p>Hâte de célébrer ce week-end avec vous</p>
+    </div>
+
+    <section class="card">
+      <h2>Confirmation de présence</h2>
+      <p class="subtitle">Merci de répondre afin que nous puissions planifier les repas et l’attribution des chalets.</p>
+
+      <form id="rsvpForm">
+        <div class="form-group">
+          <label class="q-label" for="nom">1. Nom complet (et accompagnant si applicable) *</label>
+          <input type="text" id="nom" name="nom" required placeholder="Ex. Sophie Tremblay &amp; Marc Roy" />
+        </div>
+
+        <div class="form-group">
+          <label class="q-label" for="email">2. Adresse courriel *</label>
+          <input type="email" id="email" name="email" required placeholder="vous@exemple.com" />
+        </div>
+
+        <div class="form-group">
+          <label class="q-label">3. Serez-vous des nôtres ? *</label>
+          <div class="radio-stack">
+            <label class="radio-card">
+              <input type="radio" name="presence" value="Oui" required checked />
+              <span class="info">Oui, avec grand plaisir !</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="presence" value="Non" />
+              <span class="info">Malheureusement, je ne pourrai pas être présent(e).</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="detailsPresence">
+          <div class="form-group">
+            <label class="q-label">4. Choix du forfait *</label>
+            <div class="radio-stack">
+              <label class="radio-card">
+                <input type="radio" name="forfait" value="Journée seulement (0 nuit) — 70,00 $ (prix suggéré)" />
+                <span class="info">
+                  Journée seulement (0 nuit)
+                  <span class="badge">Prix suggéré</span>
+                </span>
+                <span class="price">70,00 $</span>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="forfait" value="Journée + 1 nuit — 135,00 $" />
+                <span class="info">Journée du mariage + 1 nuit en chalet</span>
+                <span class="price">135,00 $</span>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="forfait" value="Journée + 2 nuits — 200,00 $" checked />
+                <span class="info">Journée du mariage + 2 nuits en chalet</span>
+                <span class="price">200,00 $</span>
+              </label>
+            </div>
+
+            <div id="choixNuitBox" class="conditional-box">
+              <label class="q-label" style="color: var(--terracotta);">Quelle nuit souhaitez-vous ? *</label>
+              <div class="radio-stack">
+                <label class="radio-card" style="background:#fff;">
+                  <input type="radio" name="nuit_choisie" value="Vendredi soir (1er oct.)" />
+                  <span class="info">Vendredi soir (1er octobre 2027)</span>
+                </label>
+                <label class="radio-card" style="background:#fff;">
+                  <input type="radio" name="nuit_choisie" value="Samedi soir (2 oct.)" />
+                  <span class="info">Samedi soir (2 octobre 2027)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="q-label" for="nbPersonnes">5. Nombre de personnes couvertes par cette réponse *</label>
+            <input type="number" id="nbPersonnes" name="nbPersonnes" min="1" max="10" value="1" />
+          </div>
+
+          <div class="form-group">
+            <label class="q-label" for="allergies">6. Allergies alimentaires ou restrictions (note : arachides interdites sur le site)</label>
+            <textarea id="allergies" name="allergies" rows="2" placeholder="Ex. Sans gluten, végétarien, aucune..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="q-label" for="message">7. Un mot, une préférence de chalet ou une chanson pour la piste de danse</label>
+            <textarea id="message" name="message" rows="2" placeholder="Écrivez-nous ici..."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Envoyer ma réponse</button>
+      </form>
+
+      <div id="confirmationMsg" class="confirmation"></div>
+    </section>
+
+    <div class="host-panel">
+      <p>Espace hôtes (sauvegarde locale dans ce navigateur) : <strong id="countResp">0</strong> réponse(s)</p>
+      <button type="button" class="btn-export" id="exportCsv">Exporter les réponses en CSV</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('rsvpForm');
+    const detailsPresence = document.getElementById('detailsPresence');
+    const choixNuitBox = document.getElementById('choixNuitBox');
+    const confirmationMsg = document.getElementById('confirmationMsg');
+    const countResp = document.getElementById('countResp');
+
+    function getResponses() {
+      return JSON.parse(localStorage.getItem('rsvp_jj_2027') || '[]');
+    }
+
+    function updateCount() {
+      countResp.textContent = getResponses().length;
+    }
+
+    document.querySelectorAll('input[name="presence"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        detailsPresence.style.display = radio.value === 'Oui' && radio.checked ? 'block' : 'none';
+      });
+    });
+
+    document.querySelectorAll('input[name="forfait"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        const isOneNight = radio.value.includes('1 nuit') && radio.checked;
+        choixNuitBox.classList.toggle('active', isOneNight);
+        document.querySelectorAll('input[name="nuit_choisie"]').forEach(n => {
+          n.required = isOneNight;
+          if (!isOneNight) n.checked = false;
+        });
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const presence = data.get('presence');
+      const forfait = presence === 'Oui' ? (data.get('forfait') || '') : 'Absent';
+      let nuit = 'Aucune (0 nuit)';
+      if (forfait.includes('2 nuits')) nuit = 'Les 2 nuits';
+      else if (forfait.includes('1 nuit')) nuit = data.get('nuit_choisie') || 'À préciser';
+
+      const entry = {
+        date: new Date().toLocaleString('fr-CA'),
+        nom: data.get('nom'),
+        email: data.get('email'),
+        presence,
+        forfait,
+        nuit,
+        nbPersonnes: presence === 'Oui' ? data.get('nbPersonnes') : '0',
+        allergies: data.get('allergies') || '',
+        message: data.get('message') || ''
+      };
+
+      const list = getResponses();
+      list.push(entry);
+      localStorage.setItem('rsvp_jj_2027', JSON.stringify(list));
+      updateCount();
+
+      confirmationMsg.innerHTML = `<strong>Merci ${entry.nom} !</strong><br>Votre réponse (${presence === 'Oui' ? entry.forfait : 'Absence'}) a bien été enregistrée.`;
+      confirmationMsg.classList.add('active');
+      form.reset();
+      choixNuitBox.classList.remove('active');
+      detailsPresence.style.display = 'block';
+    });
+
+    document.getElementById('exportCsv').addEventListener('click', () => {
+      const list = getResponses();
+      if (!list.length) return alert('Aucune réponse enregistrée pour le moment.');
+      const headers = ['Date', 'Nom', 'Courriel', 'Présence', 'Forfait', 'Nuit choisie', 'Nb personnes', 'Allergies', 'Message'];
+      const rows = list.map(r => [r.date, r.nom, r.email, r.presence, r.forfait, r.nuit, r.nbPersonnes, r.allergies, r.message]
+        .map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rsvp-justine-julien-2027.csv';
+      a.click();
+    });
+
+    updateCount();
+  </script>
+</body>
+</html>
