@@ -268,6 +268,12 @@
     .radio-card:hover { border-color: var(--pervenche); }
     .radio-card input[type="radio"] { accent-color: var(--bordeaux); }
     .radio-card .info { flex: 1; font-size: 0.9rem; }
+    .radio-card .inclusions {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
     .radio-card .price {
       font-weight: 600;
       color: var(--bordeaux);
@@ -283,6 +289,38 @@
       padding: 0.1rem 0.45rem;
       border-radius: 999px;
       margin-left: 0.4rem;
+    }
+
+    .contrib-note {
+      margin-top: 0.9rem;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--text);
+      line-height: 1.45;
+      padding: 0 0.4rem;
+    }
+
+    .interac-box {
+      margin-top: 0.9rem;
+      background: var(--bordeaux);
+      color: #fff;
+      text-align: center;
+      padding: 0.95rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.6;
+    }
+    .interac-box strong {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     .conditional-box {
@@ -414,25 +452,41 @@
             <label class="q-label">5. Choix du forfait *</label>
             <div class="radio-stack">
               <label class="radio-card">
-                <input type="radio" name="forfait" value="Journée seulement (0 nuit) — 75,00 $ (prix suggéré)" />
+                <input type="radio" name="forfait" value="Journée du mariage (0 nuit) — 75 $/personne" />
                 <span class="info">
-                  Journée seulement (0 nuit)
-                  <span class="badge">Prix suggéré</span>
+                  Journée du mariage
+                  <span class="badge">0 nuit</span>
+                  <span class="inclusions">Souper, breuvage, dessert</span>
                 </span>
-                <span class="price">75,00 $</span>
+                <span class="price">75 $ / pers.</span>
               </label>
 
               <label class="radio-card">
-                <input type="radio" name="forfait" value="Journée + 1 nuit — 140,00 $" />
-                <span class="info">Journée du mariage + 1 nuit en chalet</span>
-                <span class="price">140,00 $</span>
+                <input type="radio" name="forfait" value="Journée du mariage + 1 nuit — 140 $/personne" />
+                <span class="info">
+                  Journée du mariage + 1 nuit
+                  <span class="inclusions">Déjeuner, Dîner, Souper, breuvage, dessert</span>
+                </span>
+                <span class="price">140 $ / pers.</span>
               </label>
 
               <label class="radio-card">
-                <input type="radio" name="forfait" value="Journée + 2 nuits — 200,00 $" checked />
-                <span class="info">Journée du mariage + 2 nuits en chalet</span>
-                <span class="price">200,00 $</span>
+                <input type="radio" name="forfait" value="Journée du mariage + 2 nuits — 200 $/personne" checked />
+                <span class="info">
+                  Journée du mariage + 2 nuits
+                  <span class="inclusions">Déjeuner, Dîner, Souper, breuvage, dessert, Brunch</span>
+                </span>
+                <span class="price">200 $ / pers.</span>
               </label>
+            </div>
+
+            <p class="contrib-note">
+              Montants suggérés qui couvrent déjà l’essentiel pour un week-end tout inclus : libres d’ajouter davantage si le cœur vous en dit, mais votre présence est avant tout notre cadeau !
+            </p>
+
+            <div class="interac-box">
+              Paiement par virement Interac avant le 30 juillet 2027
+              <strong>dionduchesne@gmail.com</strong>
             </div>
 
             <div id="choixNuitBox" class="conditional-box">
@@ -535,7 +589,11 @@
         console.error('Erreur envoi Google Sheets:', err);
       }
 
-      confirmationMsg.innerHTML = `<strong>Merci ${entry.nom} !</strong><br>Votre réponse (${presence === 'Oui' ? entry.forfait : 'Absence'}) a bien été enregistrée.`;
+      const rappelInterac = presence === 'Oui'
+        ? `<br><br>Paiement par virement Interac avant le <strong>30 juillet 2027</strong> à <strong>dionduchesne@gmail.com</strong>.`
+        : '';
+
+      confirmationMsg.innerHTML = `<strong>Merci ${entry.nom} !</strong><br>Votre réponse (${presence === 'Oui' ? entry.forfait : 'Absence'}) a bien été enregistrée.${rappelInterac}`;
       confirmationMsg.classList.add('active');
       form.reset();
       choixNuitBox.classList.remove('active');
